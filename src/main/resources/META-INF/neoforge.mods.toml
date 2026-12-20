@@ -1,0 +1,53 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "aquamirae_fixes"
+version = "1.1.0"
+displayName = "Aquamirae Fixes"
+authors = "avectus"
+credits = "Spawn x Aquamirae island fix based on HappyMeek's Aquamirae - Spawn Generation Fix (MIT)."
+description = '''Compatibility fixes for Aquamirae:
+- Spawn: keeps Spawn's Cold Island, Tide Pool and Dodo Island out of the Ice Maze (follows Aquamirae's ice maze biome config).
+- Alex's Caves: stops Biome.shouldFreeze from reading chunks outside the world-gen region, which left empty chunks in the Primordial Caves.
+- Shipbreaker (issue #54): being eaten no longer sets absorption to NaN; it kills properly, and broken players are repaired on load.'''
+
+[[mixins]]
+config = "aquamirae_fixes.mixins.json"
+
+[[dependencies.aquamirae_fixes]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.aquamirae_fixes]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.aquamirae_fixes]]
+modId = "aquamirae"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.aquamirae_fixes]]
+modId = "spawn"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.aquamirae_fixes]]
+modId = "primordialfreezefix"
+type = "incompatible"
+reason = "Aquamirae Fixes already includes Primordial Freeze Fix. Remove primordialfreezefix."
+versionRange = "*"
+ordering = "NONE"
+side = "BOTH"
