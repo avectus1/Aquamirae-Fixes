@@ -1,0 +1,10 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "spawn" },
+    { "type": "neoforge:mod_loaded", "modid": "aquamirae" }
+  ],
+  "type": "aquamirae_fixes:exclude_ice_maze",
+  "structures": ["spawn:cold_island", "spawn:tide_pool", "spawn:dodo_island"],
+  "exclude": "aquamirae:ice_maze",
+  "fallback": "minecraft:deep_ocean"
+}
